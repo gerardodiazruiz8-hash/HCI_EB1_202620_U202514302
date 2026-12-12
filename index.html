@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Huerto Vecinal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Encabezado Fijo (30% Verde claro secundario) -->
+    <header class="navbar">
+        <div class="logo">HV</div>
+        <nav class="nav-links">
+            <a href="#" id="navInicio" class="active">Inicio</a>
+            <a href="#calendarios">Calendarios</a>
+            <a href="#" id="navRegistro">Registro de Parcela</a>
+            <a href="#encuestas">Encuestas</a>
+        </nav>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- VISTA 1: INICIO                            -->
+    <!-- ========================================== -->
+    <main id="vistaInicio" class="container">
+        <h1 class="main-title">Huerto Vecinal</h1>
+
+        <!-- SECCIÓN 1: BÚSQUEDA DE PLANTAS -->
+        <section class="search-section">
+            <div class="search-bar-wrapper">
+                <input type="text" id="plantSearchInput" placeholder="Buscar plantas, flores, cultivos...">
+                <div class="filter-container">
+                    <button id="plantFilterBtn" class="btn-filter">⚙️ Filtro</button>
+                    <div id="plantFilterDropdown" class="filter-dropdown hidden">
+                        <h4>Filtrar por:</h4>
+                        <label><input type="checkbox" value="Nombre" class="plant-filter-opt"> Nombre</label>
+                        <label><input type="checkbox" value="Duración" class="plant-filter-opt"> Duración</label>
+                        <label><input type="checkbox" value="Tipo" class="plant-filter-opt"> Tipo</label>
+                        <label><input type="checkbox" value="Riego" class="plant-filter-opt"> Nivel de Riego</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cuadro de Ejemplos + Botón Buscar al costado -->
+            <div class="examples-and-action">
+                <div class="examples-box">
+                    <div class="plant-card" onclick="selectPlantExample('Hortensias')">
+                        <span class="plant-name">Hortensias</span>
+                        <span class="plant-desc">Descripción</span>
+                    </div>
+                    <div class="plant-card" onclick="selectPlantExample('Lirios')">
+                        <span class="plant-name">Lirios</span>
+                        <span class="plant-desc">Descripción</span>
+                    </div>
+                    <div class="plant-card" onclick="selectPlantExample('Rosas')">
+                        <span class="plant-name">Rosas</span>
+                        <span class="plant-desc">Descripción</span>
+                    </div>
+                    <div class="plant-card" onclick="selectPlantExample('Tulipanes')">
+                        <span class="plant-name">Tulipanes</span>
+                        <span class="plant-desc">Descripción</span>
+                    </div>
+                </div>
+
+                <!-- Opción Buscar debajo de Filtro y al costado del cuadro -->
+                <div class="search-action-col">
+                    <button id="executePlantSearch" class="btn-accent">🔍 Buscar</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: ASISTENTE DE IA (Análisis mediante foto) -->
+        <section class="ai-dashed-box">
+            <div class="ai-header">Asistente de IA</div>
+            <p class="ai-subtitle">Análisis mediante foto</p>
+            <input type="file" id="photoInput" accept="image/*" hidden>
+            <button id="analyzePhotoBtn" class="btn-accent">📷 Analizar</button>
+        </section>
+
+        <!-- SECCIÓN 3: LISTA DE HERRAMIENTAS Y CONSULTA POR VOZ -->
+        <section class="tools-section">
+            <h2 class="section-title">Lista de Herramientas</h2>
+
+            <div class="search-bar-wrapper">
+                <input type="text" id="toolSearchInput" placeholder="Ingresar y buscar herramientas...">
+                <div class="filter-container">
+                    <button id="toolFilterBtn" class="btn-filter">⚙️ Filtro</button>
+                    <div id="toolFilterDropdown" class="filter-dropdown hidden">
+                        <h4>Filtrar por estado:</h4>
+                        <label><input type="radio" name="toolStatus" value="Todos" checked> Todos</label>
+                        <label><input type="radio" name="toolStatus" value="Ocupado"> Ocupado</label>
+                        <label><input type="radio" name="toolStatus" value="Libre"> Libre</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid inferior: Herramientas + Consulta por voz al costado -->
+            <div class="tools-and-voice-grid">
+                
+                <!-- Cuadro con ejemplos de herramientas -->
+                <div class="tools-list-box" id="toolsContainer">
+                    <div class="tool-item-card" data-status="Ocupado">
+                        <span class="tool-name">Martillo</span>
+                        <span class="status-badge ocupado">Ocupado</span>
+                    </div>
+                    <div class="tool-item-card" data-status="Ocupado">
+                        <span class="tool-name">Tijeras de jardín</span>
+                        <span class="status-badge ocupado">Ocupado</span>
+                    </div>
+                    <div class="tool-item-card" data-status="Libre">
+                        <span class="tool-name">Podadora</span>
+                        <span class="status-badge libre">Libre</span>
+                    </div>
+                    <div class="tool-item-card" data-status="Libre">
+                        <span class="tool-name">Manguera</span>
+                        <span class="status-badge libre">Libre</span>
+                    </div>
+                </div>
+
+                <!-- Cuadro al costado y abajo de Filtro: Consulta por Voz -->
+                <div class="voice-query-box">
+                    <button id="voiceBtn" class="btn-accent voice-header-btn">🎙️ Consulta por voz</button>
+                    <div class="voice-examples">
+                        <div class="voice-example-item" onclick="triggerVoiceExample('¿Cómo cultivar tomates?')">
+                            "¿Cómo cultivar tomates?"
+                        </div>
+                        <div class="voice-example-item" onclick="triggerVoiceExample('¿Qué hago si se marchitan mis tulipanes?')">
+                            "¿Qué hago si se marchitan mis tulipanes?"
+                        </div>
+                        <div class="voice-example-item" onclick="triggerVoiceExample('¿Cuánta agua diaria necesitan mis rosas?')">
+                            "¿Cuánta agua diaria necesitan mis rosas?"
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: ASISTENTE IA (Creación de Encuesta) -->
+        <section class="ai-dashed-box">
+            <div class="ai-header">Asistente IA</div>
+            <p class="ai-subtitle">Creación de encuesta</p>
+            <button id="createSurveyBtn" class="btn-accent">📋 Crear encuesta</button>
+        </section>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- VISTA 2: REGISTRO DE PARCELA               -->
+    <!-- ========================================== -->
+    <main id="vistaRegistro" class="container hidden">
+        
+        <!-- Encabezado de la sección con botón Volver al costado -->
+        <div class="registro-top-bar">
+            <h1 class="main-title">Registro de Parcela</h1>
+            <button id="btnVolverInicio" class="btn-accent">⬅️ Volver</button>
+        </div>
+
+        <!-- Formulario semitransparente -->
+        <div class="registro-form">
+            <label class="form-subtitle" for="creadorInput">Nombre del creador</label>
+            <input type="text" id="creadorInput" class="semi-transparent-input" placeholder="Digita tu nombre completo...">
+
+            <label class="form-subtitle" for="codigoParcelaInput">Código parcela</label>
+            <input type="text" id="codigoParcelaInput" class="semi-transparent-input" placeholder="Digita el código de la parcela (Ej: P-104)...">
+
+            <label class="form-subtitle" for="instruccionesInput">Instrucciones</label>
+            <textarea id="instruccionesInput" class="semi-transparent-input" rows="4" placeholder="Digita las instrucciones de cuidado y riego de la parcela..."></textarea>
+
+            <div class="center-action">
+                <button id="btnRegistrarParcela" class="btn-accent btn-large">Registrar</button>
+            </div>
+        </div>
+
+        <!-- Rectángulo entrecortado: Asistente de IA (Simplificar instrucciones) -->
+        <section class="ai-dashed-box">
+            <div class="ai-header">Asistente de IA</div>
+            <p class="ai-subtitle">Simplificar instrucciones</p>
+            <button id="btnSimplificarIA" class="btn-accent">✨ Simplificar</button>
+        </section>
+
+    </main>
+
+    <!-- ========================================== -->
+    <!-- VENTANAS MODALES (INFO Y CONFIRMACIÓN)     -->
+    <!-- ========================================== -->
+    <div id="modalOverlay" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h3 id="modalTitle">Confirmación</h3>
+            <p id="modalMessage">Mensaje de confirmación.</p>
+            <div class="modal-buttons">
+                <button id="modalCancelBtn" class="btn-cancel hidden">Cancelar</button>
+                <button id="modalConfirmBtn" class="btn-accent">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
